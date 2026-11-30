@@ -57,7 +57,7 @@
 
 /* ================= MOBILE FIRST (stacked) ================= */
 .op-gift__stage{position:relative !important;padding:6vw 5vw 9vw !important;margin:0 !important;max-width:none !important}
-.op-gift__head-par{position:relative !important;z-index:1 !important;will-change:transform !important}
+.op-gift__text{position:relative !important;margin:0 !important;padding:0 !important}
 .op-gift__eyebrow{
   display:flex !important;align-items:center !important;gap:10px !important;margin:0 0 3vw !important;padding:0 !important;
   font:700 13px/1.2 var(--op-gift-font) !important;letter-spacing:.24em !important;text-transform:uppercase !important;color:var(--op-gift-yellow) !important;
@@ -66,7 +66,7 @@
 .op-gift__title{
   margin:0 !important;padding:0 !important;font-family:var(--op-gift-font) !important;font-weight:800 !important;font-style:normal !important;
   font-size:min(25.5vw,190px) !important;line-height:.84 !important;letter-spacing:-.008em !important;text-transform:uppercase !important;
-  color:var(--op-gift-text) !important;text-align:left !important;text-shadow:none !important;
+  color:var(--op-gift-text) !important;text-align:left !important;text-shadow:none !important;position:relative !important;z-index:1 !important;
 }
 .op-gift__line{display:block !important;white-space:nowrap !important}
 .op-gift__w{display:block !important;transform-origin:50% 60% !important}
@@ -79,10 +79,12 @@
 .op-gift__rig{
   position:absolute !important;aspect-ratio:970/1657 !important;
   height:var(--op-gift-rig-h) !important;right:var(--op-gift-rig-r) !important;top:var(--op-gift-rig-t) !important;
-  --op-gift-rig-h:170vw;--op-gift-rig-r:-69vw;--op-gift-rig-t:-14.5vw;--op-gift-dx:34%;
+  --op-gift-rig-h:180vw;--op-gift-rig-r:-78vw;--op-gift-rig-t:-28.6vw;--op-gift-dx:36%;
 }
+.op-gift--no-eyebrow .op-gift__rig{--op-gift-rig-t:-35.6vw}
 .op-gift__tree-pic{position:absolute !important;inset:0 !important;z-index:2 !important}
-.op-gift__tree{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;display:block !important;object-fit:fill !important}
+.op-gift__tree{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;display:block !important;object-fit:fill !important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 100%) !important;mask-image:linear-gradient(to bottom,#000 88%,transparent 100%) !important}
 .op-gift__hand-par{position:absolute !important;z-index:1 !important;left:calc(-51.753% + var(--op-gift-dx)) !important;top:33.676% !important;width:76.907% !important;will-change:transform !important}
 .op-gift__hand-anim,.op-gift__hand-shake{position:relative !important;display:block !important}
 .op-gift__hand-img{display:block !important;width:100% !important;height:auto !important}
@@ -103,7 +105,7 @@
   background:radial-gradient(circle,#fff 0%,var(--c) 28%,rgba(0,0,0,0) 70%) !important;mix-blend-mode:screen !important;opacity:.55 !important;
 }
 .op-gift__hint{
-  position:absolute !important;z-index:4 !important;left:var(--op-gift-hint-x,1%) !important;top:var(--op-gift-hint-y,-46%) !important;
+  position:absolute !important;z-index:4 !important;left:var(--op-gift-hint-x,1%) !important;top:var(--op-gift-hint-y,-32%) !important;
   display:flex !important;align-items:flex-end !important;gap:2px !important;pointer-events:none !important;margin:0 !important;
   font:600 clamp(20px,5.6vw,30px)/1 Caveat,'Comic Sans MS',cursive !important;color:var(--op-gift-yellow) !important;white-space:nowrap !important;
   transform:rotate(-6deg) !important;transition:opacity .3s ease !important;
@@ -112,19 +114,19 @@
 .op-gift__hint svg{width:1.7em !important;height:1.7em !important;flex:none !important;overflow:visible !important}
 .op-gift--tapped .op-gift__hint{opacity:0 !important}
 
-.op-gift__copy{position:relative !important;z-index:4 !important;margin-top:4.5vw !important;max-width:560px !important}
-.op-gift__sub{margin:0 0 12px !important;padding:0 !important;font:500 18px/1.32 var(--op-gift-font) !important;letter-spacing:.01em !important;color:var(--op-gift-muted) !important;max-width:72vw !important;text-transform:none !important}
+.op-gift__copy{position:relative !important;z-index:4 !important;margin-top:4.5vw !important;width:-moz-fit-content !important;width:fit-content !important;max-width:min(74vw,440px) !important}
+.op-gift__sub{margin:0 0 12px !important;padding:0 !important;font:500 18px/1.32 var(--op-gift-font) !important;letter-spacing:.01em !important;color:var(--op-gift-muted) !important;max-width:none !important;text-transform:none !important}
 .op-gift__sub strong{color:var(--op-gift-text) !important;font-weight:700 !important}
 .op-gift__offer{
   display:inline-block !important;margin:0 0 14px !important;padding:6px 12px !important;border:1px solid var(--op-gift-yellow) !important;border-radius:999px !important;
   font:700 14px/1.2 var(--op-gift-font) !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:var(--op-gift-yellow) !important;
   background:var(--op-gift-bg) !important;
 }
-.op-gift__actions{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:9px !important;margin:0 !important}
+.op-gift__actions{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:9px !important;margin:0 !important}
 .op-gift__cta{
   position:relative !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:10px !important;
-  width:100% !important;min-height:54px !important;padding:0 30px !important;margin:0 !important;border-radius:999px !important;background:var(--op-gift-yellow) !important;color:#0A0A0A !important;
-  text-decoration:none !important;border:0 !important;font:800 20px/1 var(--op-gift-font) !important;letter-spacing:.08em !important;text-transform:uppercase !important;
+  width:100% !important;min-height:50px !important;padding:0 24px !important;margin:0 !important;border-radius:999px !important;background:var(--op-gift-yellow) !important;color:#0A0A0A !important;
+  text-decoration:none !important;border:0 !important;font:800 18px/1 var(--op-gift-font) !important;letter-spacing:.08em !important;text-transform:uppercase !important;
   cursor:pointer !important;overflow:hidden !important;isolation:isolate !important;box-shadow:none !important;
   transition:transform .2s ease,box-shadow .25s ease,color .25s ease !important;
 }
@@ -140,21 +142,25 @@
 /* ================= DESKTOP (layered stage) ================= */
 @media (min-width:1024px){
   .op-gift__stage{height:clamp(640px,calc(100svh - var(--op-gift-offset)),940px) !important;padding:0 !important;container-type:size !important}
-  .op-gift__stage > *{--u:min(1cqw,1.7778cqh)}
-  .op-gift__head-par{position:absolute !important;inset:0 !important}
-  .op-gift__eyebrow{position:absolute !important;left:calc(var(--u)*4.2) !important;top:calc(50% - var(--u)*8.2) !important;margin:0 !important;font-size:clamp(13px,calc(var(--u)*1.02),18px) !important}
-  .op-gift__title{
-    position:absolute !important;left:calc(var(--u)*3.6) !important;top:calc(50% - var(--u)*26.6) !important;height:calc(var(--u)*54.4) !important;
-    display:flex !important;flex-direction:column !important;justify-content:space-between !important;font-size:calc(var(--u)*16.4) !important;
+  /* --u = 1/100 of a 16:9 frame that fits the stage. --F = headline size, shrinks on narrower screens so the box never touches it.
+     --T = headline block width, --s = how far the box + tree shift right to keep a gap after the headline. */
+  .op-gift__stage > *{
+    --u:min(1cqw,1.7778cqh);
+    --F:clamp(calc(var(--u)*11),calc((100cqw - var(--u)*66) / 4.14),calc(var(--u)*16.4));
+    --T:calc(var(--u)*3.6 + var(--F)*4.14);
+    --s:max(0px,calc(var(--T) + var(--u)*3.2 - (100cqw - var(--u)*60.6)));
   }
+  .op-gift__text{position:absolute !important;top:0 !important;bottom:0 !important;left:calc(var(--u)*4.2) !important;display:flex !important;flex-direction:column !important;justify-content:center !important;align-items:flex-start !important}
+  .op-gift__eyebrow{margin:0 0 calc(var(--u)*1.6) !important;font-size:clamp(13px,calc(var(--u)*1.02),18px) !important}
+  .op-gift__title{font-size:var(--F) !important;margin-left:calc(var(--u)*-.6) !important}
   .op-gift__w{display:inline-block !important}
-  .op-gift__rig{--op-gift-rig-h:calc(var(--u)*126);--op-gift-rig-r:calc(var(--u)*-35.2);--op-gift-rig-t:calc(50% - var(--u)*59.4);--op-gift-dx:22%;
+  .op-gift__rig{--op-gift-rig-h:calc(var(--u)*126);--op-gift-rig-r:calc(var(--u)*-35.2 - var(--s));--op-gift-rig-t:calc(50% - var(--u)*59.4);--op-gift-dx:22%;
     --op-gift-hint-x:44%;--op-gift-hint-y:-4%}
   .op-gift__hint{font-size:clamp(22px,calc(var(--u)*2.1),36px) !important;transform:rotate(-4deg) !important;flex-direction:row-reverse !important}
   .op-gift--hint-brand .op-gift__hint{font-size:clamp(18px,calc(var(--u)*1.6),28px) !important}
   .op-gift__hint svg{transform:scaleX(-1) !important}
-  .op-gift__copy{position:absolute !important;left:calc(var(--u)*4.2) !important;top:calc(50% - var(--u)*5.6) !important;width:calc(var(--u)*27) !important;max-width:none !important;margin:0 !important}
-  .op-gift__sub{font-size:clamp(18px,calc(var(--u)*1.5),25px) !important;max-width:none !important;margin-bottom:calc(var(--u)*1) !important}
+  .op-gift__copy{margin:calc(var(--u)*2.2) 0 0 !important;width:auto !important;max-width:none !important}
+  .op-gift__sub{font-size:clamp(18px,calc(var(--u)*1.45),25px) !important;white-space:nowrap !important;margin-bottom:calc(var(--u)*1.6) !important}
   .op-gift__offer{margin-bottom:calc(var(--u)*1.5) !important}
   .op-gift__actions{flex-direction:row !important;align-items:center !important;gap:18px !important;flex-wrap:wrap !important}
   .op-gift__cta{width:auto !important;min-height:clamp(52px,calc(var(--u)*4),64px) !important;padding:0 calc(var(--u)*2.4) !important;font-size:clamp(19px,calc(var(--u)*1.45),24px) !important}
@@ -194,14 +200,14 @@
 @media (prefers-reduced-motion:reduce){
   .op-gift__seq,.op-gift__led,.op-gift__glow,.op-gift__hand-shake.is-shake{animation:none !important}
   .op-gift__led{opacity:.6 !important}
-  .op-gift__head-par,.op-gift__rig-par,.op-gift__hand-par{transform:none !important}
+  .op-gift__rig-par,.op-gift__hand-par{transform:none !important}
   .op-gift__cta,.op-gift__cta::before,.op-gift__cta svg,.op-gift__hint{transition:none !important}
 }
 </style>
 
 <section
   id="{{ sid }}"
-  class="op-gift{% unless s.hint_handwritten %} op-gift--hint-brand{% endunless %}"
+  class="op-gift{% unless s.hint_handwritten %} op-gift--hint-brand{% endunless %}{% if s.eyebrow == blank %} op-gift--no-eyebrow{% endif %}"
   data-op-gift
   data-popcorn="{{ s.enable_popcorn }}"
   data-parallax="{{ s.enable_parallax }}"
@@ -210,8 +216,8 @@
 >
   <div class="op-gift__stage">
 
-    {%- comment -%} LAYER 2 — giant headline (behind the gift) {%- endcomment -%}
-    <div class="op-gift__head-par">
+    {%- comment -%} LAYER 2 — headline + copy block (headline sits behind the gift) {%- endcomment -%}
+    <div class="op-gift__text">
       {%- if s.eyebrow != blank -%}
         <p class="op-gift__eyebrow op-gift__fx op-gift__seq" style="--i:0">{{ s.eyebrow | escape }}</p>
       {%- endif -%}
@@ -232,6 +238,27 @@
           {%- endfor -%}
         </span>
       </h1>
+
+      {%- comment -%} copy {%- endcomment -%}
+      <div class="op-gift__copy">
+        {%- if s.subhead != blank or s.subhead_bold != blank -%}
+          <p class="op-gift__sub op-gift__fx op-gift__seq" style="--i:1">{{ s.subhead | escape }}{% if s.subhead_bold != blank %} <strong>{{ s.subhead_bold | escape }}</strong>{% endif %}</p>
+        {%- endif -%}
+        {%- if s.offer != blank -%}
+          <p class="op-gift__offer op-gift__fx op-gift__seq" style="--i:2">{{ s.offer | escape }}</p>
+        {%- endif -%}
+        <div class="op-gift__actions op-gift__fx op-gift__seq" style="--i:3">
+          {%- if s.cta_label != blank -%}
+            <a class="op-gift__cta" href="{{ cta_href }}" data-op-gift-scroll>
+              {{ s.cta_label | escape }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if s.small_line != blank -%}
+            <p class="op-gift__small">{{ s.small_line | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
     </div>
 
     {%- comment -%} popcorn particles — behind the box, in front of the type {%- endcomment -%}
@@ -306,26 +333,6 @@
       </p>
     {%- endif -%}
 
-    {%- comment -%} copy {%- endcomment -%}
-    <div class="op-gift__copy">
-      {%- if s.subhead != blank or s.subhead_bold != blank -%}
-        <p class="op-gift__sub op-gift__fx op-gift__seq" style="--i:1">{{ s.subhead | escape }}{% if s.subhead_bold != blank %} <strong>{{ s.subhead_bold | escape }}</strong>{% endif %}</p>
-      {%- endif -%}
-      {%- if s.offer != blank -%}
-        <p class="op-gift__offer op-gift__fx op-gift__seq" style="--i:2">{{ s.offer | escape }}</p>
-      {%- endif -%}
-      <div class="op-gift__actions op-gift__fx op-gift__seq" style="--i:3">
-        {%- if s.cta_label != blank -%}
-          <a class="op-gift__cta" href="{{ cta_href }}" data-op-gift-scroll>
-            {{ s.cta_label | escape }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </a>
-        {%- endif -%}
-        {%- if s.small_line != blank -%}
-          <p class="op-gift__small">{{ s.small_line | escape }}</p>
-        {%- endif -%}
-      </div>
-    </div>
   </div>
 </section>
 
@@ -348,7 +355,6 @@
     var ctx=canvas && canvas.getContext ? canvas.getContext('2d') : null;
     var tap=root.querySelector('.op-gift__tap');
     var shakeEl=root.querySelector('.op-gift__hand-shake');
-    var headPar=root.querySelector('.op-gift__head-par');
     var rigPar=root.querySelector('.op-gift__rig-par');
     var handPar=root.querySelector('.op-gift__hand-par');
     var visible=true, dpr=1, W=0, H=0;
@@ -492,7 +498,7 @@
     }
 
     /* ---------- parallax: pointer on desktop, scroll on mobile ---------- */
-    if(reduce || !parOn || !headPar || !rigPar || !handPar) return;
+    if(reduce || !parOn || !rigPar || !handPar) return;
     var mqDesk=window.matchMedia('(min-width:1024px) and (pointer:fine)');
     var tx=0,ty=0,cx=0,cy=0,pRaf=0;
     function schedule(){ if(!pRaf) pRaf=requestAnimationFrame(apply); }
@@ -500,13 +506,11 @@
       pRaf=0; if(!visible) return;
       if(mqDesk.matches){
         cx+=(tx-cx)*.08; cy+=(ty-cy)*.08;
-        headPar.style.transform='translate3d('+(-cx*7).toFixed(2)+'px,'+(-cy*5).toFixed(2)+'px,0)';
-        rigPar.style.transform='translate3d('+(cx*16).toFixed(2)+'px,'+(cy*10).toFixed(2)+'px,0)';
+        rigPar.style.transform='translate3d('+(cx*18).toFixed(2)+'px,'+(cy*11).toFixed(2)+'px,0)';
         handPar.style.transform='translate3d('+(cx*8).toFixed(2)+'px,0,0)';
         if(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002) schedule();
       } else {
         var r=root.getBoundingClientRect(), p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));
-        headPar.style.transform='translate3d(0,'+(p*26).toFixed(2)+'px,0)';
         rigPar.style.transform='translate3d(0,'+(-p*54).toFixed(2)+'px,0)';
         handPar.style.transform='translate3d('+(-p*14).toFixed(2)+'px,0,0)';
       }
