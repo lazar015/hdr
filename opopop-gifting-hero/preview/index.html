@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opopop Gifting Hero — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ---- fake theme chrome (preview only) ---- */
+  body{margin:0;font-family:Barlow,system-ui,sans-serif;background:#fff;color:#111}
+  .demo-bar{background:#FFE000;text-align:center;font:600 13px/1 Barlow,sans-serif;padding:10px}
+  .demo-head{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:#fff}
+  .demo-head b{font:800 26px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em}
+  .demo-head span{font:700 12px/1 Barlow,sans-serif;background:#111;color:#fff;padding:10px 16px;border-radius:99px}
+  .demo-builder{padding:80px 5vw;min-height:600px;background:#fff}
+  .demo-builder h2{font:800 40px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
+</style>
+
+<!-- ================= SECTION CSS (ported 1:1 into the Liquid file) ================= -->
+<style>
+  .op-gift{
+    --op-gift-bg:#0A0E0D;
+    --op-gift-yellow:#FFE000;
+    --op-gift-text:#F5F3EE;
+    --op-gift-muted:rgba(245,243,238,.72);
+    --op-gift-grad:linear-gradient(95deg,#FF3EA5 0%,#FF6A3D 55%,#FFB021 100%);
+    --op-gift-h:clamp(600px,84vh,860px);
+    position:relative !important;
+    display:block !important;
+    width:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+    background:var(--op-gift-bg) !important;
+    color:var(--op-gift-text) !important;
+    overflow:hidden !important;
+    isolation:isolate !important;
+    box-sizing:border-box !important;
+  }
+  .op-gift *,.op-gift *::before,.op-gift *::after{box-sizing:border-box !important}
+
+  /* ---------- media ---------- */
+  .op-gift__media{position:relative !important;z-index:0 !important;margin:0 !important;line-height:0 !important}
+  .op-gift__picture,.op-gift__img{display:block !important;width:100% !important;height:auto !important;max-width:none !important;margin:0 !important;border:0 !important}
+  .op-gift__img{object-fit:cover !important}
+  .op-gift__media::after{
+    content:"" !important;position:absolute !important;inset:0 !important;pointer-events:none !important;
+    background:linear-gradient(to bottom,rgba(10,14,13,0) 62%,var(--op-gift-bg) 100%) !important;
+  }
+
+  .op-gift__glow{
+    position:absolute !important;pointer-events:none !important;z-index:1 !important;
+    left:var(--op-gift-glow-x-m,26%) !important;top:var(--op-gift-glow-y-m,40%) !important;
+    width:62% !important;aspect-ratio:1/1 !important;transform:translate(-50%,-50%) !important;
+    border-radius:50% !important;mix-blend-mode:screen !important;
+    background:radial-gradient(circle,rgba(255,150,60,.30) 0%,rgba(255,62,165,.16) 32%,rgba(255,62,165,0) 66%) !important;
+    animation:op-gift-glow 5.5s ease-in-out infinite !important;
+  }
+  .op-gift__bokeh{position:absolute !important;inset:0 !important;z-index:1 !important;pointer-events:none !important}
+  .op-gift__bokeh i{
+    position:absolute !important;display:block !important;border-radius:50% !important;
+    width:var(--s,10px) !important;height:var(--s,10px) !important;
+    background:var(--c,#FFD66B) !important;filter:blur(var(--b,2px)) !important;
+    box-shadow:0 0 calc(var(--s,10px)*1.6) var(--c,#FFD66B) !important;
+    opacity:.15 !important;mix-blend-mode:screen !important;
+    animation:op-gift-blink var(--d,6s) ease-in-out var(--dl,0s) infinite !important;
+  }
+
+  /* ---------- copy ---------- */
+  .op-gift__inner{position:relative !important;z-index:2 !important;padding:0 20px 36px !important;margin-top:-34px !important}
+  .op-gift__copy{max-width:560px !important}
+  .op-gift__eyebrow{
+    display:inline-flex !important;align-items:center !important;gap:10px !important;margin:0 0 10px !important;
+    font:700 12px/1.2 'Barlow Condensed',Barlow,sans-serif !important;letter-spacing:.22em !important;
+    text-transform:uppercase !important;color:var(--op-gift-yellow) !important;
+  }
+  .op-gift__eyebrow::before{content:"" !important;width:22px !important;height:2px !important;background:var(--op-gift-yellow) !important;display:block !important}
+  .op-gift__title{
+    margin:0 0 12px !important;padding:0 !important;
+    font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800 !important;
+    font-size:clamp(56px,16.5vw,72px) !important;line-height:.86 !important;letter-spacing:-.005em !important;
+    text-transform:uppercase !important;color:var(--op-gift-text) !important;text-wrap:balance !important;
+  }
+  .op-gift__title span{display:block !important}
+  .op-gift__hl{
+    background:var(--op-gift-grad) !important;-webkit-background-clip:text !important;background-clip:text !important;
+    -webkit-text-fill-color:transparent !important;color:transparent !important;
+    padding-right:.04em !important;
+  }
+  .op-gift__sub{margin:0 0 12px !important;font:400 16px/1.42 Barlow,system-ui,sans-serif !important;color:var(--op-gift-muted) !important;max-width:30em !important}
+  .op-gift__sub strong{color:var(--op-gift-text) !important;font-weight:600 !important}
+  .op-gift__offer{
+    display:inline-block !important;margin:0 0 16px !important;padding:6px 12px !important;
+    border:1px solid rgba(255,224,0,.55) !important;border-radius:999px !important;
+    font:700 13px/1.2 'Barlow Condensed',Barlow,sans-serif !important;letter-spacing:.12em !important;
+    text-transform:uppercase !important;color:var(--op-gift-yellow) !important;
+  }
+  .op-gift__actions{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:10px !important}
+  .op-gift__cta{
+    position:relative !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:10px !important;
+    width:100% !important;min-height:54px !important;padding:0 30px !important;border-radius:999px !important;
+    background:var(--op-gift-yellow) !important;color:#0A0A0A !important;text-decoration:none !important;border:0 !important;
+    font:800 19px/1 'Barlow Condensed',Barlow,sans-serif !important;letter-spacing:.08em !important;text-transform:uppercase !important;
+    cursor:pointer !important;overflow:hidden !important;isolation:isolate !important;
+    transition:transform .2s ease,box-shadow .25s ease,color .25s ease !important;
+  }
+  .op-gift__cta::before{
+    content:"" !important;position:absolute !important;inset:0 !important;z-index:-1 !important;
+    background:var(--op-gift-grad) !important;opacity:0 !important;transition:opacity .25s ease !important;
+  }
+  .op-gift__cta svg{width:18px !important;height:18px !important;transition:transform .25s ease !important;flex:none !important}
+  .op-gift__cta:hover{color:#fff !important;box-shadow:0 10px 34px -8px rgba(255,62,165,.55) !important}
+  .op-gift__cta:hover::before{opacity:1 !important}
+  .op-gift__cta:hover svg{transform:translateY(2px) !important}
+  .op-gift__cta:active{transform:scale(.98) !important}
+  .op-gift__cta:focus-visible{outline:3px solid #fff !important;outline-offset:3px !important}
+  .op-gift__small{margin:0 !important;font:italic 500 14px/1.3 Barlow,system-ui,sans-serif !important;color:var(--op-gift-muted) !important;letter-spacing:.02em !important}
+
+  /* fade-up */
+  .op-gift__anim{animation:op-gift-up .8s cubic-bezier(.2,.7,.2,1) both !important;animation-delay:calc(var(--i,0) * 110ms + 150ms) !important}
+
+  /* ---------- desktop ---------- */
+  @media (min-width:1024px){
+    .op-gift{height:var(--op-gift-h) !important;min-height:0 !important}
+    .op-gift__media{position:absolute !important;top:0 !important;right:0 !important;bottom:0 !important;height:100% !important;width:auto !important;aspect-ratio:var(--op-gift-ar,2000/1657) !important}
+    .op-gift__picture,.op-gift__img{width:100% !important;height:100% !important}
+    .op-gift__img{object-position:right center !important}
+    .op-gift__media::after{
+      background:
+        linear-gradient(to right,var(--op-gift-bg) 0%,rgba(10,14,13,0) 16%),
+        linear-gradient(to bottom,rgba(10,14,13,0) 82%,var(--op-gift-bg) 100%),
+        linear-gradient(to top,rgba(10,14,13,0) 88%,var(--op-gift-bg) 100%) !important;
+    }
+    .op-gift__glow{left:var(--op-gift-glow-x,33.75%) !important;top:var(--op-gift-glow-y,45%) !important;width:46% !important}
+    .op-gift__inner{
+      height:100% !important;margin:0 !important;display:flex !important;align-items:center !important;
+      padding:0 0 0 clamp(32px,5.5vw,96px) !important;
+      /* copy column ends before the gift box: box left edge sits ~73.5% of the image width from the right */
+      width:calc(100% - var(--op-gift-h) * 1.207 * .735 - 48px) !important;
+    }
+    .op-gift__copy{max-width:620px !important}
+    .op-gift__eyebrow{font-size:14px !important;margin-bottom:18px !important}
+    .op-gift__title{font-size:clamp(84px,8.6vw,148px) !important;margin-bottom:22px !important}
+    .op-gift__sub{font-size:clamp(18px,1.4vw,21px) !important;margin-bottom:18px !important}
+    .op-gift__offer{font-size:14px !important;margin-bottom:28px !important}
+    .op-gift__cta{width:auto !important;min-height:60px !important;padding:0 38px !important;font-size:21px !important}
+    .op-gift__actions{gap:14px !important}
+    .op-gift__small{padding-left:6px !important}
+  }
+
+  @keyframes op-gift-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes op-gift-glow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+  @keyframes op-gift-blink{0%,100%{opacity:.08}50%{opacity:.75}}
+
+  @media (prefers-reduced-motion:reduce){
+    .op-gift__anim,.op-gift__glow,.op-gift__bokeh i{animation:none !important}
+    .op-gift__glow{opacity:.75 !important}
+    .op-gift__bokeh i{opacity:.35 !important}
+    .op-gift__cta,.op-gift__cta::before,.op-gift__cta svg{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">Free shipping on every gift box</div>
+<header class="demo-head"><b>opopop</b><span>BUY NOW</span></header>
+
+<!-- ================= SECTION MARKUP ================= -->
+<section class="op-gift" aria-labelledby="op-gift-title">
+  <div class="op-gift__media">
+    <picture class="op-gift__picture">
+      <source media="(min-width: 1024px)"
+              srcset="img/hero-desktop-1000.jpg 1000w, img/hero-desktop-1500.jpg 1500w, img/hero-desktop-2000.jpg 2000w"
+              sizes="(min-width: 1024px) 70vw, 100vw" width="2000" height="1657">
+      <img class="op-gift__img"
+           src="img/hero-mobile-900.jpg"
+           srcset="img/hero-mobile-600.jpg 600w, img/hero-mobile-900.jpg 900w, img/hero-mobile-1000.jpg 1000w"
+           sizes="100vw" width="1000" height="750"
+           alt="A hand reaching out of a decorated Christmas tree, holding an Opopop gift box with a silver bow"
+           loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="op-gift__glow" aria-hidden="true"></div>
+    <div class="op-gift__bokeh" aria-hidden="true">
+      <i style="left:8%;top:20%;--s:9px;--c:#FFD66B;--d:7s;--dl:.4s"></i>
+      <i style="left:18%;top:72%;--s:6px;--c:#FF7BC4;--d:8.5s;--dl:2.1s"></i>
+      <i style="left:44%;top:14%;--s:7px;--c:#FFD66B;--d:6.5s;--dl:3.2s"></i>
+      <i style="left:52%;top:82%;--s:11px;--c:#FFB021;--b:4px;--d:9s;--dl:1.2s"></i>
+      <i style="left:78%;top:30%;--s:8px;--c:#FFE9A8;--d:7.5s;--dl:4s"></i>
+      <i style="left:88%;top:62%;--s:6px;--c:#FF7BC4;--d:6s;--dl:.9s"></i>
+    </div>
+  </div>
+
+  <div class="op-gift__inner">
+    <div class="op-gift__copy">
+      <p class="op-gift__eyebrow op-gift__anim" style="--i:0">The Holiday Gift Drop</p>
+      <h1 id="op-gift-title" class="op-gift__title op-gift__anim" style="--i:1">
+        <span>The tree</span>
+        <span>has <span class="op-gift__hl" style="display:inline !important">taste.</span></span>
+      </h1>
+      <p class="op-gift__sub op-gift__anim" style="--i:2">Give insanely delicious popcorn. <strong>A gift they'll actually finish.</strong></p>
+      <p class="op-gift__offer op-gift__anim" style="--i:3">[OFFER]</p>
+      <div class="op-gift__actions op-gift__anim" style="--i:4">
+        <a class="op-gift__cta" href="#bundle-builder" data-op-gift-scroll>
+          Build their gift
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <p class="op-gift__small">Eating is believing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var links=document.querySelectorAll('[data-op-gift-scroll]');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(e){
+      var href=this.getAttribute('href')||'';
+      if(href.charAt(0)!=='#'||href.length<2) return;
+      var target=document.getElementById(href.slice(1))||document.querySelector(href);
+      if(!target) return;
+      e.preventDefault();
+      target.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
+      if(history.replaceState) history.replaceState(null,'',href);
+    });
+  }
+})();
+</script>
+
+<div class="demo-builder" id="bundle-builder"><h2>Bundle builder (existing section)</h2></div>
+</body>
+</html>
